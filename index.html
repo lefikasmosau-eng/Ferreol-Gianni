@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FERREOL GIANNI - Home</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  /* Reset some default styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Header styles */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #111;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd700; /* gold color */
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+  }
+
+  nav a {
+    margin-left: 20px;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s, transform 0.2s;
+  }
+
+  nav a:hover,
+  nav a:focus {
+    color: #ffd700;
+    outline: none;
+    transform: scale(1.05);
+  }
+
+  /* Search container styles */
+  .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Search icon styles */
+  .search-icon {
+    margin-left: 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s, transform 0.2s;
+  }
+
+  .search-icon:hover,
+  .search-icon:focus {
+    color: #ffd700;
+    outline: none;
+    transform: scale(1.1);
+  }
+
+  /* Search input styles */
+  #searchInput {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    outline: none;
+    z-index: 1000;
+    width: 200px;
+  }
+
+  /* Hero section with video background */
+  .hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  /* Transparent Logo Card Styles */
+  .logo-card {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    border-radius: 56px;
+    backdrop-filter: blur(-500px);
+    z-index: 2; /* above video background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  /* Logo image styling */
+  .logo-image {
+    max-width: 120px;
+    height: 150px;
+  }
+
+  /* If using an image logo instead of text, style it here */
+  /*
+  .logo-image {
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 10px;
+  }
+  */
+
+  .logo-text {
+    font-size: 2em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #ffd700;
+  }
+
+  .hero p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  .btn {
+    background-color: #ffd700;
+    color: #000;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+
+  .btn:hover,
+  .btn:focus {
+    background-color: #e6c200;
+    outline: none;
+    transform: scale(1.05);
+  }
+
+  /* Filters section */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    background-color: #222;
+  }
+
+  .filter-btn {
+    background-color: #333;
+    border: none;
+    margin: 8px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn:focus {
+    background-color: #555;
+    outline: none;
+    transform: scale(1.05);
+  }
+
+  /* Products grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .product-card {
+    background-color: #111;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .product-card:hover,
+  .product-card:focus {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    outline: none;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 300px; /* adjust height as needed for portrait */
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding: 10px;
+    font-weight: bold;
+    font-size: 1em;
+    color: #fff;
+  }
+
+  /* Footer styles */
+  footer {
+    background-color: #111;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-info {
+    margin-bottom: 10px;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+
+  .social-icons a {
+    color: #fff;
+    font-size: 1.5em;
+    transition: color 0.3s, transform 0.2s;
+  }
+
+  .social-icons a:hover,
+  .social-icons a:focus {
+    color: #ffd700;
+    outline: none;
+    transform: scale(1.1);
+  }
+
+  /* Responsive adjustments */
+  @media(max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    .hero h1 {
+      font-size: 2em;
+    }
+    .hero p {
+      font-size: 1em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header with navigation and search -->
+<header>
+  <div class="logo">FERREOL GIANNI</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="SECONDARY PAGE.html">Collection</a>
+    <a href="about us.html">About Us</a>
+    <a href="#">English</a>
+    <a href="#">USD</a>
+    <a href="login page.html">Login</a>
+  </nav>
+  <div class="search-container">
+    <div class="search-icon" aria-label="Search" role="button" tabindex="0" onclick="toggleSearch()">
+      <i class="fas fa-search"></i>
+    </div>
+    <input type="text" id="searchInput" placeholder="Search..." onkeydown="if(event.key==='Enter'){performSearch();}">
+  </div>
+</header>
+
+<!-- Hero Section with Video Background -->
+<section class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="videoplayback.mp4" type="video/mp4" />
+  </video>
+  
+  <!-- Transparent Logo Card with Logo Image -->
+  <div class="logo-card">
+    <img src="ferreol logo web-01.png" alt="Your Logo" class="logo-image" />
+  </div>
+  
+  <div class="hero-content">
+    <h1>FERREOL GIANNI</h1>
+    <p>MORE THAN JUST LUXURY</p>
+    <button class="btn" onclick="('SECONDARY PAGE.html')">COLLECTIONS</button>
+  </div>
+</section>
+
+<!-- Filters -->
+<section class="filters">
+  <button class="filter-btn">Concept</button>
+  <button class="filter-btn">Range</button>
+  <button class="filter-btn">Type</button>
+  <button class="filter-btn">Material</button>
+  <button class="filter-btn">Colour</button>
+  <button class="filter-btn" onclick="resetFilters()">Reset All</button>
+</section>
+
+<!-- Products Grid -->
+<section class="products">
+  <!-- Product Card Example -->
+  <a href="#" class="product-card">
+    <div class="product-image">
+      <!-- Lazy load images for performance -->
+      <img src="RED RICHARD MILLIE.jpeg" alt="Watch 1" loading="lazy" />
+    </div>
+    <div class="product-info">003 V2 WATCH RICHARD MILIE</div>
+  </a>
+  <a href="#" class="product-card">
+    <div class="product-image">
+      <img src="Richard Mille Priced Rockstars.jpeg" alt="Watch2" loading="lazy" />
+    </div>
+    <div class="product-info">RICHARD MILLIE *1 11 ROCKSTAR</div>
+  </a>
+  <a href="#" class="product-card">
+    <div class="product-image">
+      <img src="speed tail richard millie.jpeg" alt="Watch3" loading="lazy" />
+    </div>
+    <div class="product-info"> RICHARD MILLIE 40 01 SPEED TAIL</div>
+  </a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="contact-info">Contact us info@ferrerol.com</div>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</footer>
+
+<!-- JavaScript for interactivity -->
+<script>
+  function resetFilters() {
+    alert('Filters reset!');
+  }
+
+  function toggleSearch() {
+    const input = document.getElementById('searchInput');
+    if (input.style.display === 'none' || input.style.display === '') {
+      input.style.display = 'block';
+      input.focus();
+    } else {
+      input.style.display = 'none';
+    }
+  }
+
+  function performSearch() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (query) {
+      alert('Searching for: ' + query);
+      // You can replace this alert with your search logic
+      document.getElementById('searchInput').style.display = 'none';
+      document.getElementById('searchInput').value = '';
+    }
+  }
+
+  // Accessibility: allow Enter key to trigger search
+  document.querySelector('.search-container').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      performSearch();
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FERREROL Watches</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  /* Reset some default styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Background video styles */
+  .video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1; /* Behind all other content */
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-image: url('');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  /* Overlay for dark effect to make text readable over video */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 0; /* Above video, below content */
+  }
+
+  /* Header styles */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: rgba(17, 17, 17, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 1; /* Above overlay */
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #ffd700;
+    letter-spacing: 2px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+  }
+
+  nav a {
+    margin-left: 20px;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  nav a:hover {
+    background-color: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+  }
+
+  /* Watches grid layout - 3 per row */
+  .watches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2; /* Above overlay and video */
+  }
+
+  .watch-card {
+    background-color: rgba(17, 17, 17, 0.8);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .watch-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+  }
+
+  .watch-image {
+    width: 100%;
+    height: 250px;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .watch-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .watch-card:hover .watch-image img {
+    transform: scale(1.05);
+  }
+
+  .watch-info {
+    padding: 15px;
+  }
+
+  .watch-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ffd700;
+  }
+
+  .watch-description {
+    font-size: 0.95em;
+    color: #ccc;
+  }
+
+  /* Footer styles */
+  footer {
+    background-color: rgba(17, 17, 17, 0.8);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-info {
+    margin-bottom: 10px;
+    font-size: 1em;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+  .social-icons a {
+    color: #fff;
+    font-size: 1.5em;
+    transition: color 0.3s, transform 0.3s;
+  }
+  .social-icons a:hover {
+    color: #ffd700;
+    transform: scale(1.2);
+  }
+
+  /* Responsive adjustments */
+  @media(max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+    }
+    nav {
+      margin-top: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop playsinline class="video-background">
+  <source src="RM 07-01 Automatic Snow Set — RICHARD MILLE.mp4" type="video/mp4" />
+  Your browser does not support HTML5 video.
+</video>
+
+<!-- Header -->
+<header>
+  <div class="logo">FERREOL GIANNI</div>
+   <nav>
+    <a href="index.html">Home</a>
+    <a href="SECONDARY PAGE.html">Collection</a>
+    <a href="about us.html">About Us</a>
+    <a href="#">English</a>
+    <a href="#">USD</a>
+    <a href="login page.html">Login</a>
+  </nav>
+</header>
+
+<!-- Watches Grid -->
+<section class="watches">
+  <!-- First 6 cards (original) -->
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="Richard Mille RM 057.jpg" alt="Richard Mille RM 057" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">Richard Mille RM 057</div>
+      <div class="watch-description">Luxury, innovative design</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="Richard Mille RM 11-03 McLaren.jpeg" alt="Richard Mille RM11-03 McLaren" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">Richard Mille RM11-03 McLaren</div>
+      <div class="watch-description">Sporty and sleek</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="speed tail richard millie.jpeg" alt="Tourbillon McLaren Speedtail" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">Tourbillon McLaren Speedtail</div>
+      <div class="watch-description">Exquisite craftsmanship</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="Richard Mille RM 056.jpeg" alt="Another Watch" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">Richard Mille RM 056</div>
+      <div class="watch-description">Elegant and timeless</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="Richard Mille RM 053.jpeg" alt="Watch 6" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">Richard Mille RM 053</div>
+      <div class="watch-description">Precision and style</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="ICE-CAVE M300 IX.jpeg" alt="Watch 7" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">ICE-CAVE M300 IX</div>
+      <div class="watch-description">Refined craftsmanship</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="RED RICHARD MILLIE.jpeg" alt="Watch 8" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">BLOOD-MOON SECRETS</div>
+      <div class="watch-description">Sophisticated style</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="Carbon Richard Mille rocks.jpeg" alt="Watch 9" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">CARBON ROCK</div>
+      <div class="watch-description">Water-resistant and durable</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="ROSE GOLD.jpeg" alt="Watch 10" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">RICHARD MILLIE ROSE-GOLD</div>
+      <div class="watch-description">Classic design</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="Dietrich Perry.jpeg" alt="Watch 11" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">DIETRICH PERRY RICHARD MILLIE </div>
+      <div class="watch-description">Performance and style</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="ANCIENT FURY.jpeg" alt="Watch 12" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">ANCIENT FURY RICHARD MILLIE</div>
+      <div class="watch-description">Intricate craftsmanship</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="DARK KNITE.jpeg" alt="Watch 13" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">DARK KNITE RM035</div>
+      <div class="watch-description">Modern technology</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="JAMAICAN STYLE RM009.jpeg" alt="Watch 14" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">JAMAICAN STYLE RM009</div>
+      <div class="watch-description">Aviation-inspired</div>
+    </div>
+  </div>
+  <div class="watch-card">
+    <div class="watch-image">
+      <img src="GREEN GOMET RM010.jpeg" alt="Watch 15" />
+    </div>
+    <div class="watch-info">
+      <div class="watch-title">GREEN GOMET RM010</div>
+      <div class="watch-description">Elegant and refined</div>
+    </div>
+  </div>
+<div class="watch-card">
+  <div class="watch-image">
+    <img src="Richard Mille's - RM056 Sapphire Crystal.jpeg" alt="Watch 16" />
+  </div>
+  <div class="watch-info">
+    <div class="watch-title">Richard Mille's - RM056 Sapphire Crystal</div>
+    <div class="watch-description">Sleek and simple design</div>
+  </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="contact-info">Contact us: info@ferreol.com</div>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</footer>
+
+</body>
+</html>
