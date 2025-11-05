@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FERREROL - Home</title>
+<!-- Optional: Include font awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  /* Reset some default styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Header styles */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #111;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd700; /* gold color */
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+  }
+
+  nav a {
+    margin-left: 20px;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  nav a:hover {
+    color: #ffd700;
+  }
+
+  /* Search icon */
+  .search-icon {
+    margin-left: 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s;
+  }
+
+  .search-icon:hover {
+    color: #ffd700;
+  }
+
+  /* Hero section */
+  .hero {
+    position: relative;
+    background-image: url("close-up-clock-with-time-change");
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #ffd700;
+  }
+
+  .hero p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  .btn {
+    background-color: #ffd700;
+    color: #000;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .btn:hover {
+    background-color: #e6c200;
+  }
+
+  /* Filters section */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    background-color: #222;
+  }
+
+  .filter-btn {
+    background-color: #333;
+    border: none;
+    margin: 8px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+  }
+
+  .filter-btn:hover {
+    background-color: #555;
+  }
+
+  /* Products grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .product-card {
+    background-color: #111;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 200px;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .product-image img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .product-info {
+    padding: 10px;
+    font-weight: bold;
+    font-size: 1em;
+    color: #fff;
+  }
+
+  /* Footer styles */
+  footer {
+    background-color: #111;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-info {
+    margin-bottom: 10px;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+
+  .social-icons a {
+    color: #fff;
+    font-size: 1.5em;
+    transition: color 0.3s;
+  }
+
+  .social-icons a:hover {
+    color: #ffd700;
+  }
+
+  /* Responsive adjustments */
+  @media(max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2em;
+    }
+
+    .hero p {
+      font-size: 1em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">FERREROL</div>
+  <nav>
+    <a href="#">Collections</a>
+    <a href="#">English</a>
+    <a href="#">USD</a>
+    <a href="#">Login</a>
+  </nav>
+  <div class="search-icon">
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>FERREROL</h1>
+    <p>MORE THAN JUST LUXURY</p>
+    <button class="btn">COLLECTIONS</button>
+  </div>
+</section>
+
+<!-- Filters -->
+<section class="filters">
+  <button class="filter-btn">Concept</button>
+  <button class="filter-btn">Range</button>
+  <button class="filter-btn">Type</button>
+  <button class="filter-btn">Material</button>
+  <button class="filter-btn">Colour</button>
+  <button class="filter-btn">Reset All</button>
+</section>
+
+<!-- Products Grid -->
+<section class="products">
+  <!-- Product Card Example -->
+  <a href="#" class="product-card">
+    <div class="product-image">
+      <!-- Replace with actual image -->
+      <img src="https://via.placeholder.com/300x200?text=Watch+1" alt="Watch 1" />
+    </div>
+    <div class="product-info">003 V2 WATCH RICHARD MILIE</div>
+  </a>
+
+  <!-- Repeat product cards as needed -->
+  <a href="#" class="product-card">
+    <div class="product-image">
+      <img src="https://via.placeholder.com/300x200?text=Watch+2" alt="Watch 2" />
+    </div>
+    <div class="product-info">Product Name 2</div>
+  </a>
+
+  <a href="#" class="product-card">
+    <div class="product-image">
+      <img src="https://via.placeholder.com/300x200?text=Watch+3" alt="Watch 3" />
+    </div>
+    <div class="product-info">Product Name 3</div>
+  </a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="contact-info">Contact us: info@ferrerol.com</div>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</footer>
+
+</body>
+</html>
